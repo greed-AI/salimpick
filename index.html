@@ -15,9 +15,9 @@
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 
-<!-- 협업·비즈니스 문의 이메일: 공개할 이메일 주소가 생기면 아래 body 태그의 data-contact-email="" 값에 넣으세요.
-     비워 두면 문의 모달에 '준비 중' 안내가 표시됩니다. 공개 페이지이므로 개인 이메일 대신 전용 이메일 사용을 권장합니다. -->
-<body data-contact-email="">
+<!-- 협업·비즈니스 문의 이메일: body[data-contact-email]의 주소로 문의 모달의 '이메일 보내기'(mailto)와 '주소 복사'가 연결됩니다.
+     메일 제목은 assets/app.js의 CONTACT_SUBJECT 상수로 지정합니다. 비워 두면 모달에 '준비 중' 안내가 표시됩니다. -->
+<body data-contact-email="tjqtkddl@gmail.com">
 
   <a class="skip-link" href="#products">상품 목록으로 바로 가기</a>
 
@@ -108,7 +108,7 @@
     </button>
   </div>
 
-  <!-- ── 협업 문의 모달 (이메일은 body[data-contact-email]로 주입) ── -->
+  <!-- ── 협업 문의 모달 (이메일은 body[data-contact-email]로 주입, 제목은 app.js CONTACT_SUBJECT) ── -->
   <div class="modal" id="contact-info" hidden>
     <div class="modal__backdrop" data-close-contact></div>
     <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="contact-title" aria-describedby="contact-desc">

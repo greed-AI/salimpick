@@ -2,6 +2,7 @@
    살림픽 — 가전 살림사전 · 가성비 큐레이션
    - 상품 데이터: products.json (수정 후 새로고침만 하면 반영)
    - 협업 이메일: index.html의 <body data-contact-email="이메일">
+   - 협업 메일 제목: 아래 CONTACT_SUBJECT
    ============================================================ */
 (() => {
   'use strict';
@@ -14,6 +15,8 @@
 
   const FALLBACK_IMAGE = 'assets/thumb-placeholder.svg';
   const TOAST_DURATION = 2200;
+  /* 협업 문의 버튼이 여는 메일의 제목 (mailto:?subject=...). */
+  const CONTACT_SUBJECT = '[살림픽 협업·광고 문의]';
   const ARROW_SVG =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" ' +
     'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -234,6 +237,40 @@
   let lastFocused = null;
   let closeTimer = null;
 
+  /** 이메일 주소를 메일 앱 링크(mailto:)로 만든다. 제목은 CONTACT_SUBJECT. */
+  function buildMailto(email) {
+    return 'mailto:' + email + '?subject=' + encodeURIComponent(CONTACT_SUBJECT);
+  }
+
+  /** 클립보드 복사: Clipboard API를 못 쓰는 환경(일부 인앱 브라우저)에서는 임시 textarea로 대체한다. */
+  async function copyToClipboard(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (err) {
+      /* 아래 대체 방법으로 */
+    }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err) {
+      return false;
+    }
+  }
+
   function renderContactInfo() {
     if (!contactInfo) return;
     contactInfo.textContent = '';
@@ -241,28 +278,27 @@
     const email = (document.body.dataset.contactEmail || '').trim();
 
     if (email) {
+      const mailtoHref = buildMailto(email);
+
       const mailto = document.createElement('a');
       mailto.className = 'btn-primary';
-      mailto.href = 'mailto:' + email;
+      mailto.href = mailtoHref;
       mailto.textContent = '이메일 보내기';
       contactInfo.appendChild(mailto);
 
-      const address = document.createElement('p');
+      const address = document.createElement('a');
       address.className = 'modal__email';
+      address.href = mailtoHref;
       address.textContent = email;
       contactInfo.appendChild(address);
 
       const copy = document.createElement('button');
       copy.type = 'button';
       copy.className = 'btn-ghost';
-      copy.textContent = '이메일 주소 복사';
+      copy.textContent = '주소 복사';
       copy.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(email);
-          showToast('이메일 주소를 복사했어요');
-        } catch (err) {
-          showToast('주소를 길게 눌러 복사해 주세요');
-        }
+        const copied = await copyToClipboard(email);
+        showToast(copied ? '이메일 주소를 복사했어요' : '주소를 길게 눌러 복사해 주세요');
       });
       contactInfo.appendChild(copy);
       return;
