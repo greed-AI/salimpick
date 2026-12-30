@@ -11,7 +11,7 @@
       "priceNote": "",
       "rating": 4.7,
       "reviews": 126,
-      "image": "assets/thumb-coupang-appliance.svg",
+      "image": "assets/coupang-01.jpg",
       "url": "https://link.coupang.com/a/jT5Ok4mxbg",
       "sample": false,
       "badge": "쿠팡 추천"
@@ -25,7 +25,7 @@
       "priceNote": "",
       "rating": 4.8,
       "reviews": 2932,
-      "image": "assets/thumb-coupang-life.svg",
+      "image": "assets/coupang-02.jpg",
       "url": "https://link.coupang.com/a/jT5VpjjL0S",
       "sample": false,
       "badge": "쿠팡 추천"
@@ -39,7 +39,7 @@
       "priceNote": "",
       "rating": 4.76,
       "reviews": 22000,
-      "image": "assets/thumb-naver-smartstore.svg",
+      "image": "assets/naver-01.jpg",
       "url": "https://naver.me/Ge7utBmD",
       "sample": false,
       "badge": "네이버 추천"
@@ -47,16 +47,16 @@
     {
       "id": "naver-02",
       "source": "naver",
-      "category": "살림",
-      "name": "홈트너 물로 붙이는 단열시트 5중 5m",
-      "price": 12900,
+      "category": "가전",
+      "name": "한일의료기 탄소매트 프리즘 싱글",
+      "price": 69000,
       "priceNote": "",
-      "rating": 4.7,
-      "reviews": 23000,
-      "image": "assets/thumb-naver-life.svg",
-      "url": "",
-      "sample": true,
-      "badge": "제휴 링크 대기"
+      "rating": 4.87,
+      "reviews": 28156,
+      "image": "assets/naver-02.jpg",
+      "url": "https://naver.me/GvWjpHEv",
+      "sample": false,
+      "badge": "네이버 추천"
     },
     {
       "id": "oliveyoung-01",
