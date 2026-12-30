@@ -75,10 +75,14 @@
     img.addEventListener('error', () => { img.src = FALLBACK_IMAGE; }, { once: true });
     thumb.appendChild(img);
 
-    if (p.sample !== false) {
+    const badgeText =
+      typeof p.badge === 'string' && p.badge.trim()
+        ? p.badge.trim()
+        : (p.sample !== false ? '샘플 상품(준비 중)' : '');
+    if (badgeText) {
       const badge = document.createElement('span');
       badge.className = 'card__badge';
-      badge.textContent = '샘플 상품(준비 중)';
+      badge.textContent = badgeText;
       thumb.appendChild(badge);
     }
 
@@ -132,7 +136,7 @@
       rating.appendChild(star);
 
       const score = document.createElement('span');
-      score.textContent = p.rating.toFixed(1);
+      score.textContent = Number.isInteger(p.rating) ? p.rating.toFixed(1) : String(p.rating);
       rating.appendChild(score);
 
       const reviewsText = formatCount(p.reviews);

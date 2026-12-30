@@ -1,58 +1,62 @@
 {
   "updatedAt": "2026-12-30",
-  "guide": "products 배열의 항목만 수정하면 페이지에 바로 반영됩니다. url에 실제 제휴 링크(https://...)를 넣으면 클릭 시 새 창으로 열리고, sample을 false로 바꾸면 '샘플 상품(준비 중)' 배지가 사라집니다. source는 coupang / naver / oliveyoung 중 하나를 씁니다.",
+  "guide": "products 배열의 항목만 수정하면 페이지에 바로 반영됩니다. url에 실제 제휴 링크(https://...)를 넣으면 클릭 시 새 창으로 열리고, sample을 false로 바꾸면 '샘플 상품(준비 중)' 배지가 사라집니다. badge에 문구를 넣으면 그 문구가 배지로 표시됩니다(예: '제휴 링크 대기'). source는 coupang / naver / oliveyoung 중 하나를 씁니다.",
   "products": [
     {
       "id": "coupang-01",
       "source": "coupang",
       "category": "가전",
-      "name": "3초 온수 미니 전기포트 0.8L",
-      "price": 32900,
+      "name": "샤오미 가습기2 라이트 4L (MJJSQ06DY)",
+      "price": 38800,
       "priceNote": "",
       "rating": 4.7,
-      "reviews": 2148,
+      "reviews": 126,
       "image": "assets/thumb-coupang-appliance.svg",
       "url": "",
-      "sample": true
+      "sample": true,
+      "badge": "제휴 링크 대기"
     },
     {
       "id": "coupang-02",
       "source": "coupang",
       "category": "생활",
-      "name": "논슬립 접이식 빨래 건조대 대형",
-      "price": 24900,
+      "name": "스윗홈 개별 절전 과부하차단 멀티탭 5구 (1.5m)",
+      "price": 18900,
       "priceNote": "",
-      "rating": 4.6,
-      "reviews": 3891,
+      "rating": 4.8,
+      "reviews": 2932,
       "image": "assets/thumb-coupang-life.svg",
       "url": "",
-      "sample": true
+      "sample": true,
+      "badge": "제휴 링크 대기"
     },
     {
       "id": "naver-01",
       "source": "naver",
-      "category": "스마트스토어",
-      "name": "원터치 밀폐용기 5종 세트",
-      "price": 19800,
+      "category": "살림",
+      "name": "생활더하기 5중날 투명 문풍지 6m 2개 세트",
+      "price": 6900,
       "priceNote": "",
-      "rating": 4.8,
-      "reviews": 1204,
+      "rating": 4.76,
+      "reviews": 22000,
       "image": "assets/thumb-naver-smartstore.svg",
       "url": "",
-      "sample": true
+      "sample": true,
+      "badge": "제휴 링크 대기"
     },
     {
       "id": "naver-02",
       "source": "naver",
       "category": "살림",
-      "name": "미스트 스프레이 클리너 500ml",
+      "name": "홈트너 물로 붙이는 단열시트 5중 5m",
       "price": 12900,
       "priceNote": "",
-      "rating": 4.5,
-      "reviews": 863,
+      "rating": 4.7,
+      "reviews": 23000,
       "image": "assets/thumb-naver-life.svg",
       "url": "",
-      "sample": true
+      "sample": true,
+      "badge": "제휴 링크 대기"
     },
     {
       "id": "oliveyoung-01",
