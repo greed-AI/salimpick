@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-30",
-  "guide": "products 배열의 항목만 수정하면 페이지에 바로 반영됩니다. url에 실제 제휴 링크(https://...)를 넣으면 클릭 시 새 창으로 열리고, sample을 false로 바꾸면 '샘플 상품(준비 중)' 배지가 사라집니다. badge에 문구를 넣으면 그 문구가 배지로 표시됩니다(예: '제휴 링크 대기'). source는 coupang / naver / oliveyoung 중 하나를 씁니다.",
+  "guide": "products 배열의 항목만 수정하면 페이지에 바로 반영됩니다. url에 실제 제휴 링크(https://...)를 넣으면 클릭 시 새 창으로 열리고, sample을 false로 바꾸고 badge를 비우면 배지가 사라집니다. badge에 문구를 넣으면 그 문구가 배지로 표시됩니다(예: '제휴 링크 대기', '쿠팡 추천'). source는 coupang / naver / oliveyoung 중 하나를 씁니다.",
   "products": [
     {
       "id": "coupang-01",
@@ -12,9 +12,9 @@
       "rating": 4.7,
       "reviews": 126,
       "image": "assets/thumb-coupang-appliance.svg",
-      "url": "",
-      "sample": true,
-      "badge": "제휴 링크 대기"
+      "url": "https://link.coupang.com/a/jT5Ok4mxbg",
+      "sample": false,
+      "badge": "쿠팡 추천"
     },
     {
       "id": "coupang-02",

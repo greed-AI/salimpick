@@ -157,22 +157,26 @@
 
     card.appendChild(body);
 
-    /* 카드 전체 클릭 영역 */
-    const hit = document.createElement('button');
-    hit.type = 'button';
-    hit.className = 'card__hit';
-    hit.setAttribute(
-      'aria-label',
-      (p.name || '상품') + ' — ' + (isLinkReady(p) ? '제휴 링크 새 창으로 열기' : '제휴 링크 준비 중')
-    );
-    hit.addEventListener('click', () => {
-      if (isLinkReady(p)) {
-        window.open(p.url.trim(), '_blank', 'noopener,noreferrer');
-      } else {
+    /* 카드 전체 클릭 영역: 링크가 준비된 상품은 실제 링크(<a target="_blank">)로, 아니면 토스트 버튼으로 */
+    const ariaLabel = (p.name || '상품') + ' — ' + (isLinkReady(p) ? '제휴 링크 새 창으로 열기' : '제휴 링크 준비 중');
+    if (isLinkReady(p)) {
+      const hit = document.createElement('a');
+      hit.className = 'card__hit';
+      hit.href = p.url.trim();
+      hit.target = '_blank';
+      hit.rel = 'noopener noreferrer sponsored';
+      hit.setAttribute('aria-label', ariaLabel);
+      card.appendChild(hit);
+    } else {
+      const hit = document.createElement('button');
+      hit.type = 'button';
+      hit.className = 'card__hit';
+      hit.setAttribute('aria-label', ariaLabel);
+      hit.addEventListener('click', () => {
         showToast('제휴 링크 준비 중입니다');
-      }
-    });
-    card.appendChild(hit);
+      });
+      card.appendChild(hit);
+    }
 
     return card;
   }
