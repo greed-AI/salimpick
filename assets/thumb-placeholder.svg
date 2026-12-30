@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="상품 이미지 준비 중">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eefaf5"/>
+      <stop offset="1" stop-color="#fbfefd"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="200" cy="190" r="74" fill="#d9f5ea"/>
+  <path d="M162 168h76l-8 58a10 10 0 0 1-10 9h-40a10 10 0 0 1-10-9z" fill="#ffffff"/>
+  <path d="M181 168v-13a19 19 0 0 1 38 0v13" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+  <text x="200" y="318" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="22" font-weight="700" fill="#7fae9f">이미지 준비 중</text>
+</svg>

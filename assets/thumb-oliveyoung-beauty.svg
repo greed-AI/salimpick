@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="세럼 병 일러스트">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdf1ea"/>
+      <stop offset="1" stop-color="#fffdfb"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd9c6"/>
+      <stop offset="1" stop-color="#f3a987"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="316" cy="92" r="48" fill="#ffffff" opacity=".7"/>
+  <circle cx="82" cy="312" r="42" fill="#ffffff" opacity=".6"/>
+  <ellipse cx="200" cy="338" rx="80" ry="12" fill="#8a3a1a" opacity=".10"/>
+
+  <!-- bulb -->
+  <rect x="176" y="86" width="48" height="38" rx="17" fill="#3f5a52"/>
+  <!-- collar -->
+  <rect x="164" y="118" width="72" height="40" rx="10" fill="#2d463f"/>
+  <rect x="174" y="126" width="52" height="7" rx="3.5" fill="#ffffff" opacity=".25"/>
+  <!-- neck -->
+  <rect x="178" y="156" width="44" height="26" rx="6" fill="#e6b39c"/>
+  <!-- bottle -->
+  <rect x="144" y="176" width="112" height="144" rx="26" fill="url(#glass)"/>
+  <!-- highlight -->
+  <rect x="158" y="196" width="12" height="74" rx="6" fill="#ffffff" opacity=".45"/>
+
+  <!-- label -->
+  <rect x="168" y="222" width="64" height="66" rx="12" fill="#ffffff" opacity=".94"/>
+  <path d="M200 252c7-11 20-13 27-10-2 10-12 19-27 10z" fill="#f09a78"/>
+  <path d="M197 262c1-10 0-18-4-23" fill="none" stroke="#d97955" stroke-width="3.6" stroke-linecap="round"/>
+
+  <!-- drop -->
+  <path d="M308 210c8 12 12 19 12 26a12 12 0 0 1-24 0c0-7 4-14 12-26z" fill="#ffc4a6"/>
+  <!-- sparkle -->
+  <path d="M84 152l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#f7b99d"/>
+</svg>

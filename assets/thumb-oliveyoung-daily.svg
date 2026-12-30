@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="핸드크림 튜브 일러스트">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1f8e8"/>
+      <stop offset="1" stop-color="#fefefa"/>
+    </linearGradient>
+    <linearGradient id="tube" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e4f1d2"/>
+      <stop offset="1" stop-color="#c2dfa0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="94" cy="92" r="46" fill="#ffffff" opacity=".7"/>
+  <circle cx="318" cy="310" r="52" fill="#ffffff" opacity=".55"/>
+  <ellipse cx="200" cy="338" rx="86" ry="12" fill="#4e6b1a" opacity=".10"/>
+
+  <!-- cap -->
+  <rect x="168" y="286" width="64" height="46" rx="12" fill="#6d9b3a"/>
+  <rect x="176" y="298" width="48" height="7" rx="3.5" fill="#ffffff" opacity=".35"/>
+  <!-- tube body -->
+  <path d="M150 172h100l-12 120h-76z" fill="url(#tube)"/>
+  <!-- crimp -->
+  <rect x="146" y="156" width="108" height="20" rx="6" fill="#9cc773"/>
+  <g stroke="#7ea84f" stroke-width="3" stroke-linecap="round">
+    <path d="M158 160v12M172 160v12M186 160v12M200 160v12M214 160v12M228 160v12M242 160v12"/>
+  </g>
+
+  <!-- label -->
+  <circle cx="200" cy="228" r="26" fill="#ffffff" opacity=".92"/>
+  <path d="M200 240c6-10 18-12 24-9-2 9-10 17-24 9z" fill="#6d9b3a"/>
+  <path d="M197 246c1-10 0-16-4-21" fill="none" stroke="#4f7a24" stroke-width="3.6" stroke-linecap="round"/>
+
+  <!-- sparkle -->
+  <path d="M320 142l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#a9d47f"/>
+  <path d="M70 226l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffd8a5"/>
+</svg>
