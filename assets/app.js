@@ -48,6 +48,17 @@
     return typeof n === 'number' && Number.isFinite(n) ? n.toLocaleString('ko-KR') : '';
   }
 
+  /* ── GA4 (gtag.js) 이벤트 ────────────────────────────────
+     index.html의 gtag.js가 차단·미로드된 환경에서도 오류 없이 동작하도록 가드한다. */
+  function trackEvent(name, params) {
+    if (typeof window.gtag !== 'function') return;
+    if (params === undefined) {
+      window.gtag('event', name);
+    } else {
+      window.gtag('event', name, params);
+    }
+  }
+
   let toastTimer;
   function showToast(message) {
     if (!toast) return;
@@ -169,6 +180,15 @@
       hit.target = '_blank';
       hit.rel = 'noopener noreferrer sponsored';
       hit.setAttribute('aria-label', ariaLabel);
+      hit.addEventListener('click', () => {
+        trackEvent('affiliate_click', {
+          product_id: p.id || '',
+          product_name: p.name || '',
+          source: p.source || '',
+          category: p.category || '',
+          price: typeof p.price === 'number' ? p.price : (p.price || ''),
+        });
+      });
       card.appendChild(hit);
     } else {
       const hit = document.createElement('button');
@@ -212,6 +232,7 @@
 
   function applyFilter(filter) {
     state.filter = filter;
+    trackEvent('filter_click', { filter: filter });
     tabs.forEach((tab) => {
       const active = tab.dataset.filter === filter;
       tab.classList.toggle('is-active', active);
@@ -284,12 +305,14 @@
       mailto.className = 'btn-primary';
       mailto.href = mailtoHref;
       mailto.textContent = '이메일 보내기';
+      mailto.addEventListener('click', () => trackEvent('contact_email_click'));
       contactInfo.appendChild(mailto);
 
       const address = document.createElement('a');
       address.className = 'modal__email';
       address.href = mailtoHref;
       address.textContent = email;
+      address.addEventListener('click', () => trackEvent('contact_email_click'));
       contactInfo.appendChild(address);
 
       const copy = document.createElement('button');
@@ -298,6 +321,7 @@
       copy.textContent = '주소 복사';
       copy.addEventListener('click', async () => {
         const copied = await copyToClipboard(email);
+        trackEvent('contact_email_copy');
         showToast(copied ? '이메일 주소를 복사했어요' : '주소를 길게 눌러 복사해 주세요');
       });
       contactInfo.appendChild(copy);
@@ -314,9 +338,10 @@
     contactInfo.appendChild(pending);
   }
 
-  function openContact() {
+  function openContact(position) {
     if (!modal) return;
     renderContactInfo();
+    trackEvent('contact_modal_open', { position: position || 'top_banner' });
     lastFocused = document.activeElement;
     clearTimeout(closeTimer);
     modal.hidden = false;
@@ -340,8 +365,10 @@
   document.addEventListener('click', (event) => {
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
-    if (target.closest('[data-open-contact]')) {
-      openContact();
+    const openBtn = target.closest('[data-open-contact]');
+    if (openBtn) {
+      const position = openBtn.closest('.sticky-bar') ? 'bottom_bar' : 'top_banner';
+      openContact(position);
       return;
     }
     if (target.closest('[data-close-contact]')) {
