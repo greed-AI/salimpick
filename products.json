@@ -40,9 +40,9 @@
       "rating": 4.76,
       "reviews": 22000,
       "image": "assets/thumb-naver-smartstore.svg",
-      "url": "",
-      "sample": true,
-      "badge": "제휴 링크 대기"
+      "url": "https://naver.me/Ge7utBmD",
+      "sample": false,
+      "badge": "네이버 추천"
     },
     {
       "id": "naver-02",
