@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "guide": "products 배열의 항목만 수정하면 페이지에 바로 반영됩니다. url에 실제 제휴 링크(https://...)를 넣으면 클릭 시 새 창으로 열리고, sample을 false로 바꾸고 badge를 비우면 배지가 사라집니다. badge에 문구를 넣으면 그 문구가 배지로 표시됩니다(예: '제휴 링크 대기', '쿠팡 추천'). source는 coupang / naver / oliveyoung 중 하나를 씁니다.",
   "products": [
     {
@@ -293,6 +293,34 @@
       "reviews": 9,
       "image": "https://image6.coupangcdn.com/image/vendor_inventory/2d8f/9647401227168aa86ff0b2c5e6e1824bd7eae0d31ba8453f03347be36938.jpg",
       "url": "https://link.coupang.com/a/jVL2t4N6aW",
+      "sample": false,
+      "badge": "쿠팡 추천"
+    },
+    {
+      "id": "coupang-22",
+      "source": "coupang",
+      "category": "생활",
+      "name": "스코홈 국내 제조 순면 30수 해피 누빔 온수매트 전용 커버",
+      "price": 29900,
+      "priceNote": "",
+      "rating": 4.4,
+      "reviews": 51,
+      "image": "https://img3c.coupangcdn.com/image/rs_quotation_api/qzos3vgd/7dc3929ca88a4a68be647fbac47d720b.jpg",
+      "url": "https://link.coupang.com/a/jWL9AHS89A",
+      "sample": false,
+      "badge": "쿠팡 추천"
+    },
+    {
+      "id": "coupang-23",
+      "source": "coupang",
+      "category": "생활",
+      "name": "아르지오 순면100 알러지케어 침대 매트리스 패드",
+      "price": 40900,
+      "priceNote": "",
+      "rating": 4.6,
+      "reviews": 228,
+      "image": "https://image11.coupangcdn.com/image/vendor_inventory/b6f7/cfdb10affb95e16f8d1b4c9f2b34f304dea547fd8d56f3e5a2dd138c8ee9.jpg",
+      "url": "https://link.coupang.com/a/jWMdd76SXY",
       "sample": false,
       "badge": "쿠팡 추천"
     },
